@@ -511,7 +511,7 @@
         });
       };
     })();
-    // YAYINDAKİ ESKİ İŞLERE ÇOKLU FOTOĞRAF EKLEME VE YÖNETME MOTORU
+        // YAYINDAKİ ESKİ İŞLERE KÜÇÜK ÖNİZLEME + ÇOKLU FOTOĞRAF EKLEME MOTORU
     (function enhanceExistingItemsMultiPhoto() {
       function getItems() {
         return JSON.parse(localStorage.getItem("kapi_items")) || [];
@@ -553,40 +553,46 @@
         saveItems(list);
       };
 
-      const origRenderAdminList = window.renderAdminList;
-      window.renderAdminList = function() {
-        if (typeof origRenderAdminList === "function") origRenderAdminList();
+      function injectGalleries() {
         const list = getItems();
-        list.forEach(function(item) {
-          const card = document.querySelector('[data-admin-id="' + item.id + '"]') ||
-                       (document.getElementById("editTitle_" + item.id) && document.getElementById("editTitle_" + item.id).closest("div[style]"));
-          if (!card || card.querySelector(".extra-gallery-bar")) return;
+        document.querySelectorAll('#tabList button').forEach(function(btn) {
+          const onclickStr = btn.getAttribute('onclick') || '';
+          const match = onclickStr.match(/saveInlineEdit\((\d+)\)/);
+          if (!match) return;
+          const itemId = Number(match[1]);
+          const item = list.find(x => x.id === itemId);
+          const card = btn.parentElement;
+          if (!item || !card || card.querySelector('.extra-gallery-bar')) return;
+
+          // Devasa büyük resmi küçük önizleme boyutuna çek
+          const bigImg = card.querySelector('img');
+          if (bigImg) bigImg.style.cssText = 'width:80px; height:80px; object-fit:cover; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:8px;';
 
           const imgs = (item.images && item.images.length) ? item.images : (item.img ? [item.img] : []);
-          const bar = document.createElement("div");
-          bar.className = "extra-gallery-bar";
-          bar.style.cssText = "margin-top:10px; padding:10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;";
+          const bar = document.createElement('div');
+          bar.className = 'extra-gallery-bar';
+          bar.style.cssText = 'margin:10px 0; padding:10px; background:#f8fafc; border:1px dashed #94a3b8; border-radius:8px;';
 
-          let thumbs = imgs.map(function(src, pIdx) {
-            return '<div style="position:relative; width:64px; height:64px; display:inline-block; margin-right:6px;">' +
-              '<img src="' + src + '" style="width:100%; height:100%; object-fit:cover; border-radius:6px; border:1px solid #94a3b8;">' +
+          const thumbs = imgs.map(function(src, pIdx) {
+            return '<div style="position:relative; width:64px; height:64px; display:inline-block;">' +
+              '<img src="' + src + '" style="width:100%; height:100%; object-fit:cover; border-radius:6px; border:1px solid #64748b;">' +
               '<span onclick="deleteExtraPhoto(' + item.id + ',' + pIdx + ')" style="position:absolute; top:-5px; right:-5px; background:#ef4444; color:#fff; width:18px; height:18px; border-radius:50%; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:bold;">×</span>' +
             '</div>';
-          }).join("");
+          }).join('');
 
           bar.innerHTML =
-            '<div style="font-size:0.8rem; font-weight:700; color:#0f294a; margin-bottom:6px;">Bu İşin Fotoğrafları (' + imgs.length + ' Adet)</div>' +
-            '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">' + thumbs +
-              '<label style="display:inline-flex; align-items:center; justify-content:center; padding:8px 12px; background:#0284c7; color:#fff; border-radius:6px; font-size:0.8rem; font-weight:700; cursor:pointer;">' +
-                '➕ Fotoğraf Ekle<input type="file" accept="image/*" multiple style="display:none;" onchange="appendExtraPhoto(' + item.id + ', this)">' +
+            '<div style="font-size:0.8rem; font-weight:700; color:#0f294a; margin-bottom:6px;">Bu İşin Tüm Fotoğrafları (' + imgs.length + ' Adet)</div>' +
+            '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">' + thumbs +
+              '<label style="padding:8px 12px; background:#0284c7; color:#fff; border-radius:6px; font-size:0.8rem; font-weight:700; cursor:pointer;">' +
+                '➕ Üstüne Fotoğraf Ekle<input type="file" accept="image/*" multiple style="display:none;" onchange="appendExtraPhoto(' + item.id + ', this)">' +
               '</label>' +
             '</div>';
-          card.appendChild(bar);
+          card.insertBefore(bar, btn);
         });
-      };
-      if (typeof window.renderAdminList === "function") window.renderAdminList();
-    })();
+      }
 
+      setInterval(injectGalleries, 800);
+    })();
   </script>
 <script src="app.js"></script>
 </body>
