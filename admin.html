@@ -192,19 +192,38 @@
     }
     function resetLivePage() { if (confirm("Varsayılana dönsün mü?")) { localStorage.removeItem("html_" + activeSlug); openMenuInEditor(activeSlug); } }
     window.addEventListener("message", e => { if (e.data && e.data.type === "SAVED_OK") { document.getElementById("rawCodeBox").value = e.data.code.trim(); alert("Sayfa kaydedildi!"); } });
-       let camImages = [];
+      let camImages = [];
     function previewCam(inp) {
-      camImages = [];
       const grid = document.getElementById("camPreviewGrid");
-      if (grid) grid.innerHTML = "";
       Array.from(inp.files).forEach(file => {
         const r = new FileReader();
         r.onload = e => {
           camImages.push(e.target.result);
-          if (grid) grid.innerHTML += `<img src="${e.target.result}" style="width:76px; height:76px; object-fit:cover; border-radius:6px; border:1px solid #cbd5e1;">`;
+          if (grid) {
+            grid.innerHTML = camImages.map((src, i) =>
+              `<div style="position:relative; display:inline-block;">
+                <img src="${src}" style="width:76px; height:76px; object-fit:cover; border-radius:6px; border:1px solid #cbd5e1;">
+                <span onclick="removeCamImg(${i})" style="position:absolute; top:-6px; right:-6px; background:#ef4444; color:#fff; border-radius:50%; width:20px; height:20px; font-size:12px; display:flex; align-items:center; justify-content:center; cursor:pointer;">×</span>
+              </div>`
+            ).join("");
+          }
         };
         r.readAsDataURL(file);
       });
+      inp.value = "";
+    }
+
+    function removeCamImg(idx) {
+      camImages.splice(idx, 1);
+      const grid = document.getElementById("camPreviewGrid");
+      if (grid) {
+        grid.innerHTML = camImages.map((src, i) =>
+          `<div style="position:relative; display:inline-block;">
+            <img src="${src}" style="width:76px; height:76px; object-fit:cover; border-radius:6px; border:1px solid #cbd5e1;">
+            <span onclick="removeCamImg(${i})" style="position:absolute; top:-6px; right:-6px; background:#ef4444; color:#fff; border-radius:50%; width:20px; height:20px; font-size:12px; display:flex; align-items:center; justify-content:center; cursor:pointer;">×</span>
+          </div>`
+        ).join("");
+      }
     }
     function saveCameraProduct() {
       const title = document.getElementById("pTitle").value.trim();
