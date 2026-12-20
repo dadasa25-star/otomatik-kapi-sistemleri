@@ -511,6 +511,81 @@
         });
       };
     })();
+    // YAYINDAKİ ESKİ İŞLERE ÇOKLU FOTOĞRAF EKLEME VE YÖNETME MOTORU
+    (function enhanceExistingItemsMultiPhoto() {
+      function getItems() {
+        return JSON.parse(localStorage.getItem("kapi_items")) || [];
+      }
+      function saveItems(list) {
+        localStorage.setItem("kapi_items", JSON.stringify(list));
+        if (typeof renderAdminList === "function") renderAdminList();
+      }
+
+      window.appendExtraPhoto = function(itemId, inp) {
+        const list = getItems();
+        const idx = list.findIndex(x => x.id === itemId);
+        if (idx === -1 || !inp.files.length) return;
+        if (!Array.isArray(list[idx].images) || !list[idx].images.length) {
+          list[idx].images = list[idx].img ? [list[idx].img] : [];
+        }
+        let pending = inp.files.length;
+        Array.from(inp.files).forEach(function(file) {
+          const r = new FileReader();
+          r.onload = function(e) {
+            list[idx].images.push(e.target.result);
+            list[idx].img = list[idx].images[0];
+            pending--;
+            if (pending === 0) saveItems(list);
+          };
+          r.readAsDataURL(file);
+        });
+        inp.value = "";
+      };
+
+      window.deleteExtraPhoto = function(itemId, photoIdx) {
+        const list = getItems();
+        const idx = list.findIndex(x => x.id === itemId);
+        if (idx === -1) return;
+        if (!Array.isArray(list[idx].images)) list[idx].images = [list[idx].img];
+        if (list[idx].images.length <= 1) return alert("İlanda en az 1 fotoğraf kalmalıdır.");
+        list[idx].images.splice(photoIdx, 1);
+        list[idx].img = list[idx].images[0];
+        saveItems(list);
+      };
+
+      const origRenderAdminList = window.renderAdminList;
+      window.renderAdminList = function() {
+        if (typeof origRenderAdminList === "function") origRenderAdminList();
+        const list = getItems();
+        list.forEach(function(item) {
+          const card = document.querySelector('[data-admin-id="' + item.id + '"]') ||
+                       (document.getElementById("editTitle_" + item.id) && document.getElementById("editTitle_" + item.id).closest("div[style]"));
+          if (!card || card.querySelector(".extra-gallery-bar")) return;
+
+          const imgs = (item.images && item.images.length) ? item.images : (item.img ? [item.img] : []);
+          const bar = document.createElement("div");
+          bar.className = "extra-gallery-bar";
+          bar.style.cssText = "margin-top:10px; padding:10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;";
+
+          let thumbs = imgs.map(function(src, pIdx) {
+            return '<div style="position:relative; width:64px; height:64px; display:inline-block; margin-right:6px;">' +
+              '<img src="' + src + '" style="width:100%; height:100%; object-fit:cover; border-radius:6px; border:1px solid #94a3b8;">' +
+              '<span onclick="deleteExtraPhoto(' + item.id + ',' + pIdx + ')" style="position:absolute; top:-5px; right:-5px; background:#ef4444; color:#fff; width:18px; height:18px; border-radius:50%; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:bold;">×</span>' +
+            '</div>';
+          }).join("");
+
+          bar.innerHTML =
+            '<div style="font-size:0.8rem; font-weight:700; color:#0f294a; margin-bottom:6px;">Bu İşin Fotoğrafları (' + imgs.length + ' Adet)</div>' +
+            '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">' + thumbs +
+              '<label style="display:inline-flex; align-items:center; justify-content:center; padding:8px 12px; background:#0284c7; color:#fff; border-radius:6px; font-size:0.8rem; font-weight:700; cursor:pointer;">' +
+                '➕ Fotoğraf Ekle<input type="file" accept="image/*" multiple style="display:none;" onchange="appendExtraPhoto(' + item.id + ', this)">' +
+              '</label>' +
+            '</div>';
+          card.appendChild(bar);
+        });
+      };
+      if (typeof window.renderAdminList === "function") window.renderAdminList();
+    })();
 
   </script>
 <script src="app.js"></script>
