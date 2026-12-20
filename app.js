@@ -1,4 +1,68 @@
 /* ==========================================================================
+   GOOGLE FIREBASE REALTIME DATABASE CANLI BULUT SENKRONİZASYON MOTORU
+   ========================================================================== */
+(function initFirebaseCloudBridge() {
+  const DB_URL = "https://firebasedatabase.app";
+  const SYNC_PREFIXES = ["kapi_items", "cms_admins", "cms_nav_list", "cms_hero_slides", "site_cfg", "site_wa", "html_"];
+
+  function shouldSync(key) {
+    return SYNC_PREFIXES.some(p => key === p || key.startsWith(p));
+  }
+
+  // 1. localStorage.setItem çağrıldığı an veriyi otomatik Firebase bulutuna gönder
+  const origSetItem = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(key, value) {
+    origSetItem(key, value);
+    if (shouldSync(key)) {
+      const safeKey = encodeURIComponent(key.replace(/\./g, "_"));
+      fetch(`${DB_URL}/siteData/${safeKey}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(value)
+      }).catch(err => console.warn("Bulut kayıt uyarısı:", err));
+    }
+  };
+
+  // 2. Sayfa açıldığında Firebase bulutundaki güncel verileri çek ve yerel hafızayı güncelle
+  async function pullFromCloud() {
+    try {
+      const res = await fetch(`${DB_URL}/siteData.json`);
+      if (!res.ok) return;
+      const cloudData = await res.json();
+      if (!cloudData) return;
+
+      let changed = false;
+      Object.keys(cloudData).forEach(safeKey => {
+        const realKey = decodeURIComponent(safeKey);
+        const val = cloudData[safeKey];
+        if (val !== null && localStorage.getItem(realKey) !== val) {
+          origSetItem(realKey, val);
+          changed = true;
+        }
+      });
+
+      if (changed) {
+        if (typeof renderItems === "function") {
+          items = JSON.parse(localStorage.getItem("kapi_items")) || items;
+          renderItems();
+        }
+        if (typeof initHeroSlider === "function") initHeroSlider();
+        if (typeof renderAdminList === "function") renderAdminList();
+        if (typeof renderAdminAccounts === "function") {
+          admins = JSON.parse(localStorage.getItem("cms_admins")) || admins;
+          renderAdminAccounts();
+        }
+        if (typeof renderAdminHeroSlides === "function") renderAdminHeroSlides();
+      }
+    } catch (e) {
+      console.warn("Bulut okuma uyarısı:", e);
+    }
+  }
+
+  pullFromCloud();
+  setInterval(pullFromCloud, 8000); // Her 8 saniyede bir yeni yorum/beğeni/iş kontrolü
+})();
+/* ==========================================================================
    ÖZELLEŞTİRİLEBİLİR HERO SLIDER & DETAY PENCERESİ MOTORU
    ========================================================================== */
 const defaultHeroSlides = [
