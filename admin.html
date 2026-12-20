@@ -511,7 +511,7 @@
         });
       };
     })();
-        // TÜM YAYINDAKİ İŞLER İÇİN ID TABANLI KESİN ÇOKLU FOTOĞRAF MOTORU
+           // TÜM YAYINDAKİ İŞLER İÇİN ANINDA GÜNCELLENEN ÇOKLU FOTOĞRAF MOTORU
     (function enhanceExistingItemsMultiPhoto() {
       function getItems() {
         return JSON.parse(localStorage.getItem("kapi_items")) || [];
@@ -535,9 +535,23 @@
         r.readAsDataURL(file);
       }
 
+      function redrawAllBars() {
+        const list = getItems();
+        document.querySelectorAll(".extra-gallery-bar").forEach(function(el) { el.remove(); });
+        document.querySelectorAll("button").forEach(function(b) {
+          if (b.textContent.indexOf("Değişiklikleri Kaydet") === -1) return;
+          const card = b.parentElement;
+          if (!card) return;
+          const titleInp = card.querySelector("input[type='text']");
+          const currentTitle = titleInp ? titleInp.value.trim() : "";
+          const item = list.find(function(x) { return x.title === currentTitle; }) || list[0];
+          if (item) buildBarForCard(card, item);
+        });
+      }
+
       window.appendExtraPhotoById = function(itemId, inp) {
         const list = getItems();
-        const idx = list.findIndex(x => String(x.id) === String(itemId));
+        const idx = list.findIndex(function(x) { return String(x.id) === String(itemId); });
         if (idx === -1 || !inp.files.length) return;
         if (!Array.isArray(list[idx].images) || !list[idx].images.length) {
           list[idx].images = list[idx].img ? [list[idx].img] : [];
@@ -550,8 +564,7 @@
             pending--;
             if (pending === 0) {
               localStorage.setItem("kapi_items", JSON.stringify(list));
-            document.querySelectorAll(".extra-gallery-bar").forEach(el => el.remove());
-              }
+              redrawAllBars();
             }
           });
         });
@@ -560,18 +573,20 @@
 
       window.deleteExtraPhotoById = function(itemId, photoIdx) {
         const list = getItems();
-        const idx = list.findIndex(x => String(x.id) === String(itemId));
+        const idx = list.findIndex(function(x) { return String(x.id) === String(itemId); });
         if (idx === -1) return;
         if (!Array.isArray(list[idx].images)) list[idx].images = [list[idx].img];
         if (list[idx].images.length <= 1) return alert("İlanda en az 1 fotoğraf kalmalıdır.");
         list[idx].images.splice(photoIdx, 1);
         list[idx].img = list[idx].images[0];
         localStorage.setItem("kapi_items", JSON.stringify(list));
-     document.querySelectorAll(".extra-gallery-bar").forEach(el => el.remove());
+        redrawAllBars();
       };
 
       function buildBarForCard(card, item) {
-        const btn = Array.from(card.querySelectorAll("button")).find(b => b.textContent.indexOf("Değişiklikleri Kaydet") !== -1);
+        const btn = Array.from(card.querySelectorAll("button")).find(function(b) {
+          return b.textContent.indexOf("Değişiklikleri Kaydet") !== -1;
+        });
         if (!btn || !item) return;
 
         const bigImg = card.querySelector("img");
@@ -579,7 +594,6 @@
 
         const imgs = (item.images && item.images.length) ? item.images : (item.img ? [item.img] : []);
         const bar = document.createElement("div");
-        bar.id = "extraBar_" + item.id;
         bar.className = "extra-gallery-bar";
         bar.style.cssText = "margin:10px 0; padding:10px; background:#f8fafc; border:1px dashed #94a3b8; border-radius:8px;";
 
@@ -608,7 +622,7 @@
           if (!card || card.querySelector(".extra-gallery-bar")) return;
           const titleInp = card.querySelector("input[type='text']");
           const currentTitle = titleInp ? titleInp.value.trim() : "";
-          const item = list.find(x => x.title === currentTitle) || list[0];
+          const item = list.find(function(x) { return x.title === currentTitle; }) || list[0];
           if (item) buildBarForCard(card, item);
         });
       }, 500);
