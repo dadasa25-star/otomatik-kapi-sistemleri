@@ -550,11 +550,7 @@
             pending--;
             if (pending === 0) {
               localStorage.setItem("kapi_items", JSON.stringify(list));
-              const bar = document.getElementById("extraBar_" + itemId);
-              if (bar) {
-                const card = bar.parentElement;
-                bar.remove();
-                buildBarForCard(card, list[idx]);
+            document.querySelectorAll(".extra-gallery-bar").forEach(el => el.remove());
               }
             }
           });
@@ -571,12 +567,7 @@
         list[idx].images.splice(photoIdx, 1);
         list[idx].img = list[idx].images[0];
         localStorage.setItem("kapi_items", JSON.stringify(list));
-        const bar = document.getElementById("extraBar_" + itemId);
-        if (bar) {
-          const card = bar.parentElement;
-          bar.remove();
-          buildBarForCard(card, list[idx]);
-        }
+     document.querySelectorAll(".extra-gallery-bar").forEach(el => el.remove());
       };
 
       function buildBarForCard(card, item) {
