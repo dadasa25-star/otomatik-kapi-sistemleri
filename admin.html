@@ -137,7 +137,7 @@
         <h3 style="margin-bottom:12px;">✏️ İşi Düzenle</h3><input type="hidden" id="editId">
         <div class="form-group"><label>Başlık</label><input type="text" id="editTitle"></div>
         <div class="form-group"><label>Açıklama</label><textarea id="editDesc" rows="2"></textarea></div>
-        <div class="form-group"><label>Yeni Fotoğraf (İsteğe Bağlı)</label><input type="file" " capture="environment" onchange="previewEditPhoto(this)"></div>
+        <div class="form-group"><label>Kamera / Fotoğraf Seç</label><input type="file" id="camInput" onchange="previewCam(this)"></div>
         <div style="display:flex; gap:8px;"><button class="btn btn-green" style="flex:1;" onclick="saveEditedProduct()">Güncelle ✓</button><button class="btn" style="background:#64748b;" onclick="document.getElementById('editProdModal').style.display='none'">İptal</button></div>
       </div>
     </div>
