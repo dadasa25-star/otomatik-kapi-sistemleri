@@ -506,4 +506,20 @@ function sendWhatsAppQuote() {
     if (e.key === 'Escape') modal.style.display = 'none';
   });
 })();
+/* ==========================================================================
+   KART İÇİ ÇOKLU FOTOĞRAF OTOMATİK GEÇİŞ MOTORU (1 -> 2 -> 3)
+   ========================================================================== */
+(function initAutoCardSlideshow() {
+  setInterval(function() {
+    if (typeof items === 'undefined' || !Array.isArray(items)) return;
+    items.forEach(function(item) {
+      if (item.images && item.images.length > 1) {
+        const imgEl = document.getElementById('cardImg_' + item.id);
+        if (imgEl && typeof stepCardImg === 'function') {
+          stepCardImg(item.id, 1);
+        }
+      }
+    });
+  }, 3500);
+})();
 
