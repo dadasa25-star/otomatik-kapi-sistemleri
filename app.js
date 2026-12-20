@@ -46,7 +46,7 @@
           items = JSON.parse(localStorage.getItem("kapi_items")) || items;
           renderItems();
         }
-        if (typeof initHeroSlider === "function" && cloudData.cms_hero_slides) initHeroSlider();
+      if (typeof initHeroSlider === "function" && cloudData.cms_hero_slides) initHeroSlider();
         if (typeof renderAdminList === "function") renderAdminList();
         if (typeof renderAdminAccounts === "function") {
           admins = JSON.parse(localStorage.getItem("cms_admins")) || admins;
