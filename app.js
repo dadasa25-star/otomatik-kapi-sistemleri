@@ -388,11 +388,27 @@ function sendWhatsAppQuote() {
 })();
 
 /* ==========================================================================
-   TÜM SAYFALARDA ALT BİLGİ (FOOTER) TELİF VE TASARIMCI İMZASI GÜNCELLEMESİ
+   TÜM SAYFALARDA ALT BİLGİ (FOOTER) MARKA, TELEFON VE TELİF GÜNCELLEMESİ
    ========================================================================== */
-(function updateFooterCopyright() {
+(function updateFooterAll() {
+  const cfg = JSON.parse(localStorage.getItem('site_cfg')) || {};
+  const wa = localStorage.getItem('site_wa') || '';
+  const displayPhone = cfg.phone || wa || '05XX XXX XX XX';
+  const displayBrand = cfg.brand || 'ZEYSEN OTOMATİK KAPI SİSTEMLERİ';
+
+  const footerTop = document.querySelector('.footer-top');
+  if (footerTop) {
+    footerTop.innerHTML = `
+      <div><h3>${displayBrand.toUpperCase()}</h3><p>7/24 Teknik Servis, Keşif ve Profesyonel Montaj</p></div>
+      <div><h3>İLETİŞİM</h3><p>Telefon & WhatsApp: ${displayPhone}</p>${cfg.address ? `<p style="font-size:0.85rem; opacity:0.85;">${cfg.address}</p>` : ''}</div>
+    `;
+  }
+
   const footerBottom = document.querySelector('.footer-bottom');
   if (footerBottom) {
     footerBottom.innerHTML = '© 2026 Zeysen Otomatik Kapı Sistemleri. Tüm Hakları Saklıdır. | <strong>Sertan ALVER</strong> tarafından tasarlanmıştır.';
+  }
+})();
+
   }
 })();
