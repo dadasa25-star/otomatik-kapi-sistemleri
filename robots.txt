@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
-Sitemap: https://SITE_ADRESIN/sitemap.xml
+Sitemap:  https://dadasa25-star.github.io/otomatik-kapi-sistemleri/sitemap.xml
