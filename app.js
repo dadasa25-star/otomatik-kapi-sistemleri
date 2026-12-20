@@ -426,3 +426,84 @@ function sendWhatsAppQuote() {
     if (e.target.tagName === 'IMG') e.preventDefault();
   });
 })();
+/* ==========================================================================
+   YAPILAN İŞLER FOTOĞRAF İNCELEME PENCERESİ (SADECE O İŞİN RESİMLERİ)
+   ========================================================================== */
+(function initItemGalleryLightbox() {
+  let activeImgs = [];
+  let activeIdx = 0;
+
+  // 1. İnceleme penceresini (Modal) sayfaya otomatik ekle
+  const modal = document.createElement('div');
+  modal.id = 'itemLightboxModal';
+  modal.style.cssText = 'display:none; position:fixed; inset:0; background:rgba(9,13,22,0.92); z-index:9999; justify-content:center; align-items:center; padding:16px;';
+  modal.innerHTML =
+    '<div style="position:relative; max-width:860px; width:100%; background:#0f172a; border:1px solid #334155; border-radius:12px; overflow:hidden; color:#fff; text-align:center;">' +
+      '<div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:#1e293b;">' +
+        '<strong id="lbTitle" style="font-size:0.95rem;"></strong>' +
+        '<div style="display:flex; align-items:center; gap:12px;">' +
+          '<span id="lbCounter" style="font-size:0.82rem; color:#94a3b8;"></span>' +
+          '<button id="lbCloseBtn" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 10px; font-weight:700; cursor:pointer;">✕ Kapat</button>' +
+        '</div>' +
+      '</div>' +
+      '<div style="position:relative; background:#000; display:flex; align-items:center; justify-content:center; min-height:280px;">' +
+        '<img id="lbImage" src="" alt="" style="max-width:100%; max-height:70vh; object-fit:contain;">' +
+        '<button id="lbPrevBtn" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); background:rgba(15,23,42,0.8); color:#fff; border:1px solid #475569; border-radius:50%; width:42px; height:42px; font-size:1.4rem; cursor:pointer;">‹</button>' +
+        '<button id="lbNextBtn" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:rgba(15,23,42,0.8); color:#fff; border:1px solid #475569; border-radius:50%; width:42px; height:42px; font-size:1.4rem; cursor:pointer;">›</button>' +
+      '</div>' +
+      '<div style="padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
+        '<small id="lbDesc" style="color:#cbd5e1; text-align:left; flex:1;"></small>' +
+        '<button id="lbQuoteBtn" class="btn-cta" style="padding:8px 14px; font-size:0.82rem;">Bu İş İçin Teklif Al ↗</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(modal);
+
+  function renderLightboxSlide() {
+    document.getElementById('lbImage').src = activeImgs[activeIdx];
+    document.getElementById('lbCounter').textContent = (activeIdx + 1) + ' / ' + activeImgs.length;
+    const showArrows = activeImgs.length > 1 ? 'block' : 'none';
+    document.getElementById('lbPrevBtn').style.display = showArrows;
+    document.getElementById('lbNextBtn').style.display = showArrows;
+  }
+
+  // 2. Kart resmine tıklandığında sadece o işin resimlerini yükle ve aç
+  document.addEventListener('click', function(e) {
+    const imgEl = e.target.closest('.card-img');
+    if (!imgEl) return;
+    const itemId = Number(imgEl.id.replace('cardImg_', ''));
+    const allItems = JSON.parse(localStorage.getItem('kapi_items')) || (typeof items !== 'undefined' ? items : []);
+    const found = allItems.find(x => x.id === itemId);
+    if (!found) return;
+
+    activeImgs = (found.images && found.images.length) ? found.images : [found.img];
+    activeIdx = Number(imgEl.dataset.idx) || 0;
+
+    document.getElementById('lbTitle').textContent = found.title;
+    document.getElementById('lbDesc').textContent = found.desc || '';
+    document.getElementById('lbQuoteBtn').onclick = function() {
+      modal.style.display = 'none';
+      if (typeof openQuoteModal === 'function') openQuoteModal(found.title);
+    };
+    renderLightboxSlide();
+    modal.style.display = 'flex';
+  });
+
+  // 3. Ok tuşları, kapatma ve klavye yön tuşları
+  document.getElementById('lbPrevBtn').onclick = function() {
+    activeIdx = (activeIdx - 1 + activeImgs.length) % activeImgs.length;
+    renderLightboxSlide();
+  };
+  document.getElementById('lbNextBtn').onclick = function() {
+    activeIdx = (activeIdx + 1) % activeImgs.length;
+    renderLightboxSlide();
+  };
+  document.getElementById('lbCloseBtn').onclick = function() { modal.style.display = 'none'; };
+  modal.onclick = function(e) { if (e.target === modal) modal.style.display = 'none'; };
+  document.addEventListener('keydown', function(e) {
+    if (modal.style.display !== 'flex') return;
+    if (e.key === 'ArrowLeft') document.getElementById('lbPrevBtn').click();
+    if (e.key === 'ArrowRight') document.getElementById('lbNextBtn').click();
+    if (e.key === 'Escape') modal.style.display = 'none';
+  });
+})();
+
