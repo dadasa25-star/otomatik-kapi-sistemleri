@@ -97,7 +97,7 @@
 
       <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:16px; margin-bottom:20px;">
         <h4 style="margin-bottom:12px; color:#0f294a;">➕ Yeni Slayt Ekle</h4>
-        <div class="form-group"><label>Slayt Fotoğrafı</label><input type="file" id="newHeroImg" accept="image/*" capture="environment"></div>
+        <div class="form-group"><label>Slayt Fotoğrafı</label><input type="file" id="newHeroImg" accept="image/*"></div>
         <div class="form-group"><label>Üst Etiket (Örn: 04 / OTOMASYON)</label><input type="text" id="newHeroTag" placeholder="04 / YENİ SİSTEM"></div>
         <div class="form-group"><label>Başlık</label><input type="text" id="newHeroTitle" placeholder="Örn: Otomatik Fotoselli Kapı"></div>
         <div class="form-group"><label>Resim Üzeri Açıklama</label><textarea id="newHeroDesc" rows="2" placeholder="Kısa açıklama yazın..."></textarea></div>
@@ -239,7 +239,7 @@
             <div class="form-group"><label>Başlık</label><input type="text" id="jobTitle_${i.id}" value="${i.title}"></div>
             <div class="form-group"><label>Kategori</label><input type="text" id="jobCat_${i.id}" value="${i.category}"></div>
             <div class="form-group"><label>Açıklama</label><textarea id="jobDesc_${i.id}" rows="2">${i.desc || ''}</textarea></div>
-            <div class="form-group"><label>Fotoğrafı Değiştir</label><input type="file" accept="image/*" capture="environment" onchange="changeInlinePhoto(${i.id}, this)"></div>
+            <div class="form-group"><label>Fotoğrafı Değiştir</label><input type="file" accept="image/*" onchange="changeInlinePhoto(${i.id}, this)"></div>
             <button class="btn btn-green" onclick="saveInlineJob(${i.id})">Değişiklikleri Kaydet ✓</button>
           </div>
         </div>`).join("");
@@ -389,7 +389,7 @@
           </div>
           <textarea id="hDesc_${s.id}" rows="2" style="width:100%; padding:6px; border:1px solid #cbd5e1; border-radius:4px; margin-bottom:8px;">${s.desc}</textarea>
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <input type="file" accept="image/*" capture="environment" onchange="previewEditHeroImg(${s.id}, this)">
+            <input type="file" accept="image/*"  onchange="previewEditHeroImg(${s.id}, this)">
             <div style="display:flex; gap:6px;">
               <button class="btn btn-green" style="padding:6px 12px;" onclick="saveHeroSlideEdit(${s.id})">Kaydet ✓</button>
               <button class="btn" style="background:#ef4444; color:#fff; padding:6px 12px;" onclick="deleteHeroSlideAdmin(${s.id})">Kaldır</button>
