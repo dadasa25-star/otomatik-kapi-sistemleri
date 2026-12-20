@@ -511,14 +511,34 @@
         });
       };
     })();
-      // YAYINDAKİ ESKİ İŞLERE KÜÇÜK KARE ÖNİZLEME + ÇOKLU FOTOĞRAF EKLEME
+     // YAYINDAKİ ESKİ İŞLERE SIKIŞTIRILMIŞ ÇOKLU FOTOĞRAF EKLEME (MENÜ KAPANMADAN)
     (function enhanceExistingItemsMultiPhoto() {
       function getItems() {
         return JSON.parse(localStorage.getItem("kapi_items")) || [];
       }
-      function saveItems(list) {
-        localStorage.setItem("kapi_items", JSON.stringify(list));
-        if (typeof renderAdminList === "function") renderAdminList();
+
+      function compressPhoto(file, cb) {
+        const r = new FileReader();
+        r.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const c = document.createElement("canvas");
+            const maxW = 900;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            c.width = img.width * scale;
+            c.height = img.height * scale;
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            cb(c.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = e.target.result;
+        };
+        r.readAsDataURL(file);
+      }
+
+      function refreshCardBar(card, list, idx) {
+        const oldBar = card.querySelector('.extra-gallery-bar');
+        if (oldBar) oldBar.remove();
+        injectSingleCard(card, list, idx);
       }
 
       window.appendExtraPhoto = function(itemIndex, inp) {
@@ -529,14 +549,16 @@
         }
         let pending = inp.files.length;
         Array.from(inp.files).forEach(function(file) {
-          const r = new FileReader();
-          r.onload = function(e) {
-            list[itemIndex].images.push(e.target.result);
+          compressPhoto(file, function(dataUrl) {
+            list[itemIndex].images.push(dataUrl);
             list[itemIndex].img = list[itemIndex].images[0];
             pending--;
-            if (pending === 0) saveItems(list);
-          };
-          r.readAsDataURL(file);
+            if (pending === 0) {
+              localStorage.setItem("kapi_items", JSON.stringify(list));
+              const saveBtns = Array.from(document.querySelectorAll('button')).filter(b => b.textContent.indexOf('Değişiklikleri Kaydet') !== -1);
+              if (saveBtns[itemIndex]) refreshCardBar(saveBtns[itemIndex].parentElement, list, itemIndex);
+            }
+          });
         });
         inp.value = "";
       };
@@ -548,52 +570,52 @@
         if (list[itemIndex].images.length <= 1) return alert("İlanda en az 1 fotoğraf kalmalıdır.");
         list[itemIndex].images.splice(photoIdx, 1);
         list[itemIndex].img = list[itemIndex].images[0];
-        saveItems(list);
+        localStorage.setItem("kapi_items", JSON.stringify(list));
+        const saveBtns = Array.from(document.querySelectorAll('button')).filter(b => b.textContent.indexOf('Değişiklikleri Kaydet') !== -1);
+        if (saveBtns[itemIndex]) refreshCardBar(saveBtns[itemIndex].parentElement, list, itemIndex);
       };
 
-      function injectGalleries() {
-        const list = getItems();
-        const saveBtns = Array.from(document.querySelectorAll('button')).filter(function(b) {
-          return b.textContent.indexOf('Değişiklikleri Kaydet') !== -1;
-        });
+      function injectSingleCard(card, list, idx) {
+        const btn = Array.from(card.querySelectorAll('button')).find(b => b.textContent.indexOf('Değişiklikleri Kaydet') !== -1);
+        if (!btn || !list[idx]) return;
 
-        saveBtns.forEach(function(btn, idx) {
-          const card = btn.parentElement;
-          if (!card) return;
+        const bigImg = card.querySelector('img');
+        if (bigImg) bigImg.style.cssText = 'width:70px !important; height:70px !important; object-fit:cover !important; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:8px; display:block;';
 
-          // 1. Devasa yayvan resmi her zaman 70x70 küçük kare yap
-          const bigImg = card.querySelector('img');
-          if (bigImg && bigImg.style.width !== '70px') {
-            bigImg.style.cssText = 'width:70px !important; height:70px !important; object-fit:cover !important; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:8px; display:block;';
-          }
+        const item = list[idx];
+        const imgs = (item.images && item.images.length) ? item.images : (item.img ? [item.img] : []);
+        const bar = document.createElement('div');
+        bar.className = 'extra-gallery-bar';
+        bar.style.cssText = 'margin:10px 0; padding:10px; background:#f8fafc; border:1px dashed #94a3b8; border-radius:8px;';
 
-          if (card.querySelector('.extra-gallery-bar') || !list[idx]) return;
+        const thumbs = imgs.map(function(src, pIdx) {
+          return '<div style="position:relative; width:60px; height:60px; display:inline-block;">' +
+            '<img src="' + src + '" style="width:60px !important; height:60px !important; object-fit:cover !important; border-radius:6px; border:1px solid #64748b;">' +
+            '<span onclick="deleteExtraPhoto(' + idx + ',' + pIdx + ')" style="position:absolute; top:-5px; right:-5px; background:#ef4444; color:#fff; width:18px; height:18px; border-radius:50%; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:bold;">×</span>' +
+          '</div>';
+        }).join('');
 
-          const item = list[idx];
-          const imgs = (item.images && item.images.length) ? item.images : (item.img ? [item.img] : []);
-          const bar = document.createElement('div');
-          bar.className = 'extra-gallery-bar';
-          bar.style.cssText = 'margin:10px 0; padding:10px; background:#f8fafc; border:1px dashed #94a3b8; border-radius:8px;';
-
-          const thumbs = imgs.map(function(src, pIdx) {
-            return '<div style="position:relative; width:60px; height:60px; display:inline-block;">' +
-              '<img src="' + src + '" style="width:60px !important; height:60px !important; object-fit:cover !important; border-radius:6px; border:1px solid #64748b;">' +
-              '<span onclick="deleteExtraPhoto(' + idx + ',' + pIdx + ')" style="position:absolute; top:-5px; right:-5px; background:#ef4444; color:#fff; width:18px; height:18px; border-radius:50%; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:bold;">×</span>' +
-            '</div>';
-          }).join('');
-
-          bar.innerHTML =
-            '<div style="font-size:0.8rem; font-weight:700; color:#0f294a; margin-bottom:6px;">Bu İşin Fotoğrafları (' + imgs.length + ' Adet)</div>' +
-            '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">' + thumbs +
-              '<label style="padding:8px 12px; background:#0284c7; color:#fff; border-radius:6px; font-size:0.8rem; font-weight:700; cursor:pointer;">' +
-                '➕ Üstüne Fotoğraf Ekle<input type="file" accept="image/*" multiple style="display:none;" onchange="appendExtraPhoto(' + idx + ', this)">' +
-              '</label>' +
-            '</div>';
-          card.insertBefore(bar, btn);
-        });
+        bar.innerHTML =
+          '<div style="font-size:0.8rem; font-weight:700; color:#0f294a; margin-bottom:6px;">Bu İşin Fotoğrafları (' + imgs.length + ' Adet)</div>' +
+          '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">' + thumbs +
+            '<label style="padding:8px 12px; background:#0284c7; color:#fff; border-radius:6px; font-size:0.8rem; font-weight:700; cursor:pointer;">' +
+              '➕ Üstüne Fotoğraf Ekle<input type="file" accept="image/*" multiple style="display:none;" onchange="appendExtraPhoto(' + idx + ', this)">' +
+            '</label>' +
+          '</div>';
+        card.insertBefore(bar, btn);
       }
 
-      setInterval(injectGalleries, 500);
+      setInterval(function() {
+        const list = getItems();
+        document.querySelectorAll('button').forEach(function(b) {
+          if (b.textContent.indexOf('Değişiklikleri Kaydet') === -1) return;
+          const card = b.parentElement;
+          if (!card || card.querySelector('.extra-gallery-bar')) return;
+          const allSaveBtns = Array.from(document.querySelectorAll('button')).filter(x => x.textContent.indexOf('Değişiklikleri Kaydet') !== -1);
+          const idx = allSaveBtns.indexOf(b);
+          injectSingleCard(card, list, idx);
+        });
+      }, 500);
     })();
 
   </script>
