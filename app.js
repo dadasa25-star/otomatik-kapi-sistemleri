@@ -387,3 +387,12 @@ function sendWhatsAppQuote() {
   ldScript.textContent = JSON.stringify(schemaData);
 })();
 
+/* ==========================================================================
+   TÜM SAYFALARDA ALT BİLGİ (FOOTER) TELİF VE TASARIMCI İMZASI GÜNCELLEMESİ
+   ========================================================================== */
+(function updateFooterCopyright() {
+  const footerBottom = document.querySelector('.footer-bottom');
+  if (footerBottom) {
+    footerBottom.innerHTML = '© 2026 Zeysen Otomatik Kapı Sistemleri. Tüm Hakları Saklıdır. | <strong>Sertan ALVER</strong> tarafından tasarlanmıştır.';
+  }
+})();
