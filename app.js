@@ -396,3 +396,33 @@ function sendWhatsAppQuote() {
     footerBottom.innerHTML = '© 2026 Zeysen Otomatik Kapı Sistemleri. Tüm Hakları Saklıdır. | <strong>Sertan ALVER</strong> tarafından tasarlanmıştır.';
   }
 })();
+/* ==========================================================================
+   TÜM SAYFALARDA SAĞ TIK, KAYNAK KODU VE GELİŞTİRİCİ KISAYOLU KORUMASI
+   ========================================================================== */
+(function protectSiteContent() {
+  // 1. Sağ tık menüsünü tüm sayfalarda kapat (yönetici paneli hariç)
+  if (location.pathname.includes('admin.html')) return;
+
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+  });
+
+  // 2. F12, Ctrl+Shift+I/J/C, Ctrl+U ve Ctrl+S kısayollarını engelle
+  document.addEventListener('keydown', function(e) {
+    const k = e.key ? e.key.toUpperCase() : '';
+    if (
+      e.keyCode === 123 || // F12
+      (e.ctrlKey && e.shiftKey && (k === 'I' || k === 'J' || k === 'C')) || // İncele / Konsol
+      (e.ctrlKey && (k === 'U' || k === 'S')) || // Kaynağı Görüntüle / Farklı Kaydet
+      (e.metaKey && e.altKey && (k === 'I' || k === 'J' || k === 'U')) // Mac kısayolları
+    ) {
+      e.preventDefault();
+      return false;
+    }
+  });
+
+  // 3. Resimlerin sürüklenip masaüstüne kopyalanmasını engelle
+  document.addEventListener('dragstart', function(e) {
+    if (e.target.tagName === 'IMG') e.preventDefault();
+  });
+})();
