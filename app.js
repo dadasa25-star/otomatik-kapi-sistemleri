@@ -46,7 +46,7 @@
           items = JSON.parse(localStorage.getItem("kapi_items")) || items;
           renderItems();
         }
-        if (typeof initHeroSlider === "function") initHeroSlider();
+        if (typeof initHeroSlider === "function" && cloudData.cms_hero_slides) initHeroSlider();
         if (typeof renderAdminList === "function") renderAdminList();
         if (typeof renderAdminAccounts === "function") {
           admins = JSON.parse(localStorage.getItem("cms_admins")) || admins;
@@ -138,9 +138,9 @@ function openHeroDetail(idx) {
 }
 
 if (window.heroSlideTimer) clearInterval(window.heroSlideTimer);
-window.heroSlideTimer = setInterval(() => changeSlide(1), 5000);
+window.heroSlideTimer = setInterval(() => changeSlide(1), 6000);
 
-setInterval(() => changeSlide(1), 6000);
+setInterval(() => changeSlide(1), 7000);
 
 const defaultItems = [
   { id: 1, title: 'Mağaza Otomatik Kepenk Sistemi', targetPage: 'all', category: 'Otomatik Kepenk', desc: 'Galvanizli çelik lamelli, uzaktan kumandalı yüksek güvenlikli kepenk.', img: 'https://basgrup.com.tr', likes: 12, comments: [] },
