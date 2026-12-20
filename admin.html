@@ -461,7 +461,20 @@
       };
       r.readAsDataURL(inp.files[0]);
     }
-      </script>
+    function ekleCokluFoto(inp) {
+      if (!window.camImages) window.camImages = [];
+      Array.from(inp.files).forEach(function(file) {
+        const r = new FileReader();
+        r.onload = function(e) {
+          window.camImages.push(e.target.result);
+          camImages = window.camImages;
+          if (typeof renderCamPreviewGrid === "function") renderCamPreviewGrid();
+        };
+        r.readAsDataURL(file);
+      });
+      inp.value = "";
+    }
+  </script>
 <script src="app.js"></script>
 </body>
 </html>
