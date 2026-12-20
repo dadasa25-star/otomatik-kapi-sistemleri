@@ -511,7 +511,7 @@
         });
       };
     })();
-    // YAYINDAKİ ESKİ İŞLERE KÜÇÜK ÖNİZLEME + ÇOKLU FOTOĞRAF EKLEME (KESİN YAKALAYICI)
+      // YAYINDAKİ ESKİ İŞLERE KÜÇÜK KARE ÖNİZLEME + ÇOKLU FOTOĞRAF EKLEME
     (function enhanceExistingItemsMultiPhoto() {
       function getItems() {
         return JSON.parse(localStorage.getItem("kapi_items")) || [];
@@ -521,19 +521,18 @@
         if (typeof renderAdminList === "function") renderAdminList();
       }
 
-      window.appendExtraPhoto = function(itemId, inp) {
+      window.appendExtraPhoto = function(itemIndex, inp) {
         const list = getItems();
-        const idx = list.findIndex(x => String(x.id) === String(itemId));
-        if (idx === -1 || !inp.files.length) return;
-        if (!Array.isArray(list[idx].images) || !list[idx].images.length) {
-          list[idx].images = list[idx].img ? [list[idx].img] : [];
+        if (!list[itemIndex] || !inp.files.length) return;
+        if (!Array.isArray(list[itemIndex].images) || !list[itemIndex].images.length) {
+          list[itemIndex].images = list[itemIndex].img ? [list[itemIndex].img] : [];
         }
         let pending = inp.files.length;
         Array.from(inp.files).forEach(function(file) {
           const r = new FileReader();
           r.onload = function(e) {
-            list[idx].images.push(e.target.result);
-            list[idx].img = list[idx].images[0];
+            list[itemIndex].images.push(e.target.result);
+            list[itemIndex].img = list[itemIndex].images[0];
             pending--;
             if (pending === 0) saveItems(list);
           };
@@ -542,45 +541,44 @@
         inp.value = "";
       };
 
-      window.deleteExtraPhoto = function(itemId, photoIdx) {
+      window.deleteExtraPhoto = function(itemIndex, photoIdx) {
         const list = getItems();
-        const idx = list.findIndex(x => String(x.id) === String(itemId));
-        if (idx === -1) return;
-        if (!Array.isArray(list[idx].images)) list[idx].images = [list[idx].img];
-        if (list[idx].images.length <= 1) return alert("İlanda en az 1 fotoğraf kalmalıdır.");
-        list[idx].images.splice(photoIdx, 1);
-        list[idx].img = list[idx].images[0];
+        if (!list[itemIndex]) return;
+        if (!Array.isArray(list[itemIndex].images)) list[itemIndex].images = [list[itemIndex].img];
+        if (list[itemIndex].images.length <= 1) return alert("İlanda en az 1 fotoğraf kalmalıdır.");
+        list[itemIndex].images.splice(photoIdx, 1);
+        list[itemIndex].img = list[itemIndex].images[0];
         saveItems(list);
       };
 
       function injectGalleries() {
         const list = getItems();
-        document.querySelectorAll('#tabList button').forEach(function(btn) {
-          if (!btn.textContent.includes('Değişiklikleri Kaydet')) return;
+        const saveBtns = Array.from(document.querySelectorAll('button')).filter(function(b) {
+          return b.textContent.indexOf('Değişiklikleri Kaydet') !== -1;
+        });
+
+        saveBtns.forEach(function(btn, idx) {
           const card = btn.parentElement;
-          if (!card || card.querySelector('.extra-gallery-bar')) return;
+          if (!card) return;
 
-          // Kart içindeki herhangi bir ID'den ilan ID'sini bul
-          const anyWithId = card.querySelector('[id*="_"]');
-          const idMatch = anyWithId ? anyWithId.id.match(/_(\d+)/) : (btn.getAttribute('onclick') || '').match(/(\d+)/);
-          if (!idMatch) return;
-          const itemId = idMatch[1];
-          const item = list.find(x => String(x.id) === String(itemId));
-          if (!item) return;
-
-          // Devasa büyük resmi 75x75 küçük kare yap
+          // 1. Devasa yayvan resmi her zaman 70x70 küçük kare yap
           const bigImg = card.querySelector('img');
-          if (bigImg) bigImg.style.cssText = 'width:75px; height:75px; object-fit:cover; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:8px; display:block;';
+          if (bigImg && bigImg.style.width !== '70px') {
+            bigImg.style.cssText = 'width:70px !important; height:70px !important; object-fit:cover !important; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:8px; display:block;';
+          }
 
+          if (card.querySelector('.extra-gallery-bar') || !list[idx]) return;
+
+          const item = list[idx];
           const imgs = (item.images && item.images.length) ? item.images : (item.img ? [item.img] : []);
           const bar = document.createElement('div');
           bar.className = 'extra-gallery-bar';
           bar.style.cssText = 'margin:10px 0; padding:10px; background:#f8fafc; border:1px dashed #94a3b8; border-radius:8px;';
 
           const thumbs = imgs.map(function(src, pIdx) {
-            return '<div style="position:relative; width:62px; height:62px; display:inline-block;">' +
-              '<img src="' + src + '" style="width:100%; height:100%; object-fit:cover; border-radius:6px; border:1px solid #64748b;">' +
-              '<span onclick="deleteExtraPhoto(\'' + item.id + '\',' + pIdx + ')" style="position:absolute; top:-5px; right:-5px; background:#ef4444; color:#fff; width:18px; height:18px; border-radius:50%; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:bold;">×</span>' +
+            return '<div style="position:relative; width:60px; height:60px; display:inline-block;">' +
+              '<img src="' + src + '" style="width:60px !important; height:60px !important; object-fit:cover !important; border-radius:6px; border:1px solid #64748b;">' +
+              '<span onclick="deleteExtraPhoto(' + idx + ',' + pIdx + ')" style="position:absolute; top:-5px; right:-5px; background:#ef4444; color:#fff; width:18px; height:18px; border-radius:50%; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:bold;">×</span>' +
             '</div>';
           }).join('');
 
@@ -588,14 +586,14 @@
             '<div style="font-size:0.8rem; font-weight:700; color:#0f294a; margin-bottom:6px;">Bu İşin Fotoğrafları (' + imgs.length + ' Adet)</div>' +
             '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">' + thumbs +
               '<label style="padding:8px 12px; background:#0284c7; color:#fff; border-radius:6px; font-size:0.8rem; font-weight:700; cursor:pointer;">' +
-                '➕ Üstüne Fotoğraf Ekle<input type="file" accept="image/*" multiple style="display:none;" onchange="appendExtraPhoto(\'' + item.id + '\', this)">' +
+                '➕ Üstüne Fotoğraf Ekle<input type="file" accept="image/*" multiple style="display:none;" onchange="appendExtraPhoto(' + idx + ', this)">' +
               '</label>' +
             '</div>';
           card.insertBefore(bar, btn);
         });
       }
 
-      setInterval(injectGalleries, 600);
+      setInterval(injectGalleries, 500);
     })();
 
   </script>
