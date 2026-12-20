@@ -193,7 +193,6 @@
     function resetLivePage() { if (confirm("Varsayılana dönsün mü?")) { localStorage.removeItem("html_" + activeSlug); openMenuInEditor(activeSlug); } }
     window.addEventListener("message", e => { if (e.data && e.data.type === "SAVED_OK") { document.getElementById("rawCodeBox").value = e.data.code.trim(); alert("Sayfa kaydedildi!"); } });
       let camImages = [];
-       let camImages = [];
     function previewCam(inp) {
       Array.from(inp.files).forEach(file => {
         const r = new FileReader();
