@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ana Sayfa | Otomatik Kapı, Kepenk ve Bariyer Sistemleri</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">OTOMATİK KAPI</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Ana Sayfa</a>
+      <a href="kurumsal.html">Kurumsal</a>
+      <a href="urunler.html">Ürünler</a>
+      <a href="hizmetlerimiz.html">Hizmetlerimiz</a>
+      <a href="haberler.html">Bizden Haberler</a>
+      <a href="belgelerimiz.html">Belgelerimiz</a>
+      <a href="referanslar.html">Referanslar</a>
+      <a href="iletisim.html">İletişim</a>
+    </nav>
+    <div class="nav-btns">
+      <button class="btn-cta" onclick="openQuoteModal()">TEKLİF AL ↗</button>
+      <button class="btn-ghost" onclick="toggleAdminModal()">Yönetici</button>
+      <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    </div>
+  </header>
+
+<section class="hero-slider" id="heroSlider">
+    <div id="heroSlidesContainer" style="width:100%; height:100%;"></div>
+    <div class="slider-footer">
+      <div class="slider-controls">
+        <span id="slideCounter">01 / 03</span>
+        <button class="ctrl-btn" onclick="changeSlide(-1)">←</button>
+        <button class="ctrl-btn" onclick="changeSlide(1)">→</button>
+      </div>
+      <a href="#vitrin" class="scroll-hint">↓ KEŞFETMEK İÇİN KAYDIR</a>
+    </div>
+</section>
+
+<!-- HERO SLAYT DETAY PENCERESİ (MODAL) -->
+<div class="modal" id="heroDetailModal" onclick="if(event.target===this) closeModal('heroDetailModal')">
+    <div class="modal-card" style="max-width:620px; padding:0; overflow:hidden; background:#0f172a; color:#fff; border:1px solid #334155;">
+        <img id="hdImg" src="" alt="" style="width:100%; max-height:320px; object-fit:cover;">
+        <div style="padding:22px;">
+            <span id="hdTag" style="color:#f97316; font-size:0.8rem; font-weight:700; letter-spacing:1px;"></span>
+            <h2 id="hdTitle" style="margin:6px 0 10px; font-size:1.5rem;"></h2>
+            <p id="hdDesc" style="color:#cbd5e1; line-height:1.6; margin-bottom:18px;"></p>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <button class="btn-ghost" onclick="closeModal('heroDetailModal')">Kapat</button>
+                <button class="btn-cta" id="hdQuoteBtn">Teklif Al ↗</button>
+            </div>
+        </div>
+    </div>
+</div>
+ </section>
+  <main class="container" id="vitrin">
+    <div class="section-head">
+      <span>ÇÖZÜM ALANLARI & UYGULAMALARIMIZ</span>
+      <h2>Yaptığımız İşler ve Sistemlerimiz</h2>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterItems('Tümü', this)">Tümü</button>
+      <button class="filter-btn" onclick="filterItems('Otomatik Kepenk', this)">Otomatik Kepenk</button>
+      <button class="filter-btn" onclick="filterItems('Fotoselli Kapı', this)">Fotoselli Kapı</button>
+      <button class="filter-btn" onclick="filterItems('Bahçe & Garaj Kapısı', this)">Bahçe & Garaj</button>
+      <button class="filter-btn" onclick="filterItems('Kollu Bariyer', this)">Bariyer</button>
+    </div>
+
+    <section class="admin-panel" id="adminPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3>Yeni İş / Ürün Yayınla (Yönetici)</h3>
+        <button onclick="logoutAdmin()" style="background:#ef4444; color:#fff; border:none; padding:6px 12px; border-radius:4px; cursor:pointer;">Çıkış Yap</button>
+      </div>
+      <div class="form-group"><label>Fotoğraf Çek veya Galeriden Seç</label><input type="file" id="itemPhoto" accept="image/*" capture="environment"></div>
+      <div class="form-group"><label>İş / Ürün Başlığı</label><input type="text" id="itemTitle" placeholder="Örn: Mağaza Otomatik Kepenk Montajı"></div>
+      <div class="form-group">
+        <label>Kategori</label>
+        <select id="itemCategory">
+          <option value="Otomatik Kepenk">Otomatik Kepenk</option>
+          <option value="Fotoselli Kapı">Fotoselli Kapı</option>
+          <option value="Bahçe & Garaj Kapısı">Bahçe & Garaj Kapısı</option>
+          <option value="Kollu Bariyer">Kollu Bariyer</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Kısa Açıklama (İsteğe Bağlı)</label><textarea id="itemDesc" rows="2"></textarea></div>
+      <button class="btn-submit" onclick="publishItem()">HEMEN YAYINLA</button>
+    </section>
+
+    <div class="grid" id="itemsGrid"></div>
+  </main>
+
+  <div class="modal" id="quoteModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('quoteModal')">×</button>
+      <h3 style="margin-bottom:6px; color:#0f294a;">Projeniz için konuşalım.</h3>
+      <p style="font-size:0.85rem; color:#64748b; margin-bottom:16px;">Talebinizi yazın, WhatsApp üzerinden ekibimize iletin.</p>
+      <div class="form-group"><label>Ad Soyad</label><input type="text" id="qName"></div>
+      <div class="form-group"><label>Telefon</label><input type="tel" id="qPhone"></div>
+      <div class="form-group"><label>Proje / Ürün Bilgisi</label><textarea id="qNote" rows="3"></textarea></div>
+      <button class="btn-submit" style="background:#16a34a;" onclick="sendWhatsAppQuote()">WhatsApp ile Teklif İste ↗</button>
+    </div>
+  </div>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+      <h3 style="margin-bottom:16px; color:#0f294a;">Yönetici Girişi</h3>
+      <div class="form-group"><label>Kullanıcı Adı</label><input type="text" id="adminUser"></div>
+      <div class="form-group"><label>Şifre</label><input type="password" id="adminPass"></div>
+      <button class="btn-submit" onclick="loginAdmin()">Giriş Yap</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div><h3>OTOMATİK KAPI SİSTEMLERİ</h3><p>7/24 Teknik Servis, Keşif ve Profesyonel Montaj</p></div>
+      <div><h3>İLETİŞİM</h3><p>Telefon & WhatsApp: 05XX XXX XX XX</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 Otomatik Kapı - Tüm Hakları Saklıdır.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

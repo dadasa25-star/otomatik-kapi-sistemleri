@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hizmetlerimiz | Otomatik Kapı, Kepenk ve Bariyer Sistemleri</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">OTOMATİK KAPI</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="kurumsal.html">Kurumsal</a>
+      <a href="urunler.html">Ürünler</a>
+      <a href="hizmetlerimiz.html" class="active">Hizmetlerimiz</a>
+      <a href="haberler.html">Bizden Haberler</a>
+      <a href="belgelerimiz.html">Belgelerimiz</a>
+      <a href="referanslar.html">Referanslar</a>
+      <a href="iletisim.html">İletişim</a>
+    </nav>
+    <div class="nav-btns">
+      <button class="btn-cta" onclick="openQuoteModal()">TEKLİF AL ↗</button>
+      <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <span>ÇÖZÜM ALANLARI</span>
+    <h1>Hizmetlerimiz</h1>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <div class="card">
+        <img src="https://basgrup.com.tr" class="card-img" alt="Fotoselli Kapılar">
+        <div class="card-body">
+          <span class="card-cat">01 / OTOMASYON</span>
+          <h3 class="card-title">Fotoselli Kapı Sistemleri</h3>
+          <p class="card-desc">Uygulama ihtiyacına göre sensörlü giriş kapısı projelendirme, montaj ve bakım hizmetleri.</p>
+          <div class="card-actions"><button class="action-btn" style="color:#0066cc;" onclick="openQuoteModal('Fotoselli Kapı Sistemleri')">Hizmeti İncele / Teklif Al ↗</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://basgrup.com.tr" class="card-img" alt="Motorlu Kepenk">
+        <div class="card-body">
+          <span class="card-cat">02 / GÜVENLİK</span>
+          <h3 class="card-title">Motorlu Kepenk Sistemleri</h3>
+          <p class="card-desc">Mağaza, depo ve iş yerleri için çelik ve alüminyum otomatik kepenk uygulamaları.</p>
+          <div class="card-actions"><button class="action-btn" style="color:#0066cc;" onclick="openQuoteModal('Motorlu Kepenk Sistemleri')">Hizmeti İncele / Teklif Al ↗</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://basgrup.com.tr" class="card-img" alt="Kollu Bariyer">
+        <div class="card-body">
+          <span class="card-cat">03 / KONTROLLÜ GEÇİŞ</span>
+          <h3 class="card-title">Kollu Bariyer ve Bahçe Kapıları</h3>
+          <p class="card-desc">Otopark ve site girişleri için uzaktan kumandalı, HGS uyumlu geçiş otomasyonları.</p>
+          <div class="card-actions"><button class="action-btn" style="color:#0066cc;" onclick="openQuoteModal('Kollu Bariyer Sistemleri')">Hizmeti İncele / Teklif Al ↗</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="quoteModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('quoteModal')">×</button>
+      <h3 style="margin-bottom:6px; color:#0f294a;">Projeniz için konuşalım.</h3>
+      <p style="font-size:0.85rem; color:#64748b; margin-bottom:16px;">Talebinizi yazın, WhatsApp üzerinden ekibimize iletin.</p>
+      <div class="form-group"><label>Ad Soyad</label><input type="text" id="qName"></div>
+      <div class="form-group"><label>Telefon</label><input type="tel" id="qPhone"></div>
+      <div class="form-group"><label>Proje / Ürün Bilgisi</label><textarea id="qNote" rows="3"></textarea></div>
+      <button class="btn-submit" style="background:#16a34a;" onclick="sendWhatsAppQuote()">WhatsApp ile Teklif İste ↗</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div><h3>OTOMATİK KAPI SİSTEMLERİ</h3><p>7/24 Teknik Servis, Keşif ve Profesyonel Montaj</p></div>
+      <div><h3>İLETİŞİM</h3><p>Telefon & WhatsApp: 05XX XXX XX XX</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 Otomatik Kapı - Tüm Hakları Saklıdır.</div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

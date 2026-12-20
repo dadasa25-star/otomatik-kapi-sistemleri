@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurumsal | Otomatik Kapı, Kepenk ve Bariyer Sistemleri</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">OTOMATİK KAPI</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="kurumsal.html" class="active">Kurumsal</a>
+      <a href="urunler.html">Ürünler</a>
+      <a href="hizmetlerimiz.html">Hizmetlerimiz</a>
+      <a href="haberler.html">Bizden Haberler</a>
+      <a href="belgelerimiz.html">Belgelerimiz</a>
+      <a href="referanslar.html">Referanslar</a>
+      <a href="iletisim.html">İletişim</a>
+    </nav>
+    <div class="nav-btns">
+      <button class="btn-cta" onclick="openQuoteModal()">TEKLİF AL ↗</button>
+      <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <span>HAKKIMIZDA & DEĞERLERİMİZ</span>
+    <h1>Kurumsal Profilimiz</h1>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <div class="info-box">
+        <span class="card-cat">BİZ KİMİZ?</span>
+        <h3 class="card-title">Mühendislik ve Güven Odaklı Yaklaşım</h3>
+        <p class="card-desc">Otomatik kapı, motorlu kepenk, fotoselli geçiş ve kollu bariyer sistemlerinde keşiften montaja kadar anahtar teslim çözümler sunuyoruz.</p>
+      </div>
+      <div class="info-box">
+        <span class="card-cat">MİSYONUMUZ</span>
+        <h3 class="card-title">Kesintisiz ve Güvenli Geçiş</h3>
+        <p class="card-desc">Konut, mağaza ve endüstriyel tesislerin giriş güvenliğini yüksek kaliteli motor ve otomasyon teknolojileriyle en üst seviyeye taşıyoruz.</p>
+      </div>
+      <div class="info-box">
+        <span class="card-cat">VİZYONUMUZ</span>
+        <h3 class="card-title">7/24 Hızlı Teknik Destek</h3>
+        <p class="card-desc">Satış sonrası güçlü yedek parça stoğumuz ve uzman saha ekibimizle müşterilerimize uzun ömürlü sistem garantisi sağlıyoruz.</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="quoteModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('quoteModal')">×</button>
+      <h3 style="margin-bottom:6px; color:#0f294a;">Projeniz için konuşalım.</h3>
+      <p style="font-size:0.85rem; color:#64748b; margin-bottom:16px;">Talebinizi yazın, WhatsApp üzerinden ekibimize iletin.</p>
+      <div class="form-group"><label>Ad Soyad</label><input type="text" id="qName"></div>
+      <div class="form-group"><label>Telefon</label><input type="tel" id="qPhone"></div>
+      <div class="form-group"><label>Proje / Ürün Bilgisi</label><textarea id="qNote" rows="3"></textarea></div>
+      <button class="btn-submit" style="background:#16a34a;" onclick="sendWhatsAppQuote()">WhatsApp ile Teklif İste ↗</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div><h3>OTOMATİK KAPI SİSTEMLERİ</h3><p>7/24 Teknik Servis, Keşif ve Profesyonel Montaj</p></div>
+      <div><h3>İLETİŞİM</h3><p>Telefon & WhatsApp: 05XX XXX XX XX</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 Otomatik Kapı - Tüm Hakları Saklıdır.</div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

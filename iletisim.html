@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim | Otomatik Kapı, Kepenk ve Bariyer Sistemleri</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">OTOMATİK KAPI</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="kurumsal.html">Kurumsal</a>
+      <a href="urunler.html">Ürünler</a>
+      <a href="hizmetlerimiz.html">Hizmetlerimiz</a>
+      <a href="haberler.html">Bizden Haberler</a>
+      <a href="belgelerimiz.html">Belgelerimiz</a>
+      <a href="referanslar.html">Referanslar</a>
+      <a href="iletisim.html" class="active">İletişim</a>
+    </nav>
+    <div class="nav-btns">
+      <button class="btn-cta" onclick="openQuoteModal()">TEKLİF AL ↗</button>
+      <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <span>BİZE ULAŞIN</span>
+    <h1>İletişim & Ücretsiz Keşif</h1>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <div class="info-box">
+        <span class="card-cat">MERKEZ & ATÖLYE</span>
+        <h3 class="card-title">İletişim Bilgilerimiz</h3>
+        <p class="card-desc" style="margin-bottom:10px;"><strong>Telefon & WhatsApp:</strong> 05XX XXX XX XX</p>
+        <p class="card-desc" style="margin-bottom:10px;"><strong>E-Posta:</strong> info@firmadomaininiz.com</p>
+        <p class="card-desc"><strong>Adres:</strong> Merkez Mah. Otomasyon Cad. No:1</p>
+      </div>
+      <div class="info-box">
+        <span class="card-cat">HIZLI TEKLİF FORMU</span>
+        <h3 class="card-title" style="margin-bottom:14px;">WhatsApp ile Mesaj Gönderin</h3>
+        <div class="form-group"><label>Ad Soyad</label><input type="text" id="qName" placeholder="Adınız Soyadınız"></div>
+        <div class="form-group"><label>Telefon</label><input type="tel" id="qPhone" placeholder="05XX XXX XX XX"></div>
+        <div class="form-group"><label>Talebiniz</label><textarea id="qNote" rows="3" placeholder="Ölçü, ürün veya arıza bilgisi..."></textarea></div>
+        <button class="btn-submit" style="background:#16a34a;" onclick="sendWhatsAppQuote()">WhatsApp'tan Gönder ↗</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="quoteModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('quoteModal')">×</button>
+      <h3 style="margin-bottom:6px; color:#0f294a;">Projeniz için konuşalım.</h3>
+      <p style="font-size:0.85rem; color:#64748b; margin-bottom:16px;">Talebinizi yazın, WhatsApp üzerinden ekibimize iletin.</p>
+      <button class="btn-submit" style="background:#16a34a;" onclick="sendWhatsAppQuote()">WhatsApp ile Teklif İste ↗</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div><h3>OTOMATİK KAPI SİSTEMLERİ</h3><p>7/24 Teknik Servis, Keşif ve Profesyonel Montaj</p></div>
+      <div><h3>İLETİŞİM</h3><p>Telefon & WhatsApp: 05XX XXX XX XX</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 Otomatik Kapı - Tüm Hakları Saklıdır.</div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

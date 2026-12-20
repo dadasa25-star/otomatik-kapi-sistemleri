@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bizden Haberler | Otomatik Kapı, Kepenk ve Bariyer Sistemleri</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">OTOMATİK KAPI</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="kurumsal.html">Kurumsal</a>
+      <a href="urunler.html">Ürünler</a>
+      <a href="hizmetlerimiz.html">Hizmetlerimiz</a>
+      <a href="haberler.html" class="active">Bizden Haberler</a>
+      <a href="belgelerimiz.html">Belgelerimiz</a>
+      <a href="referanslar.html">Referanslar</a>
+      <a href="iletisim.html">İletişim</a>
+    </nav>
+    <div class="nav-btns">
+      <button class="btn-cta" onclick="openQuoteModal()">TEKLİF AL ↗</button>
+      <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <span>GÜNCEL DUYURULAR & SAHA HABERLERİ</span>
+    <h1>Bizden Haberler</h1>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <div class="card">
+        <img src="https://basgrup.com.tr" class="card-img" alt="Yeni Nesil Motorlar">
+        <div class="card-body">
+          <span class="card-cat">TEKNOLOJİ • 2026</span>
+          <h3 class="card-title">Yeni Nesil Sessiz Fotoselli Kapı Motorları Stoklarımızda</h3>
+          <p class="card-desc">Yoğun insan trafiğine dayanıklı, enerji tasarruflu ve akıllı sensörlü yeni seri mekanizmalarımız uygulamaya alındı.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://basgrup.com.tr" class="card-img" alt="Sanayi Projeleri">
+        <div class="card-body">
+          <span class="card-cat">PROJE • 2026</span>
+          <h3 class="card-title">Endüstriyel Tesislerde Yüksek Hızlı Kepenk Dönüşümü</h3>
+          <p class="card-desc">Organize sanayi bölgelerindeki lojistik depolar için rüzgar dayanımlı otomatik kepenk montajlarımız hızla devam ediyor.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://basgrup.com.tr" class="card-img" alt="7/24 Servis">
+        <div class="card-body">
+          <span class="card-cat">HİZMET AĞI • 2026</span>
+          <h3 class="card-title">7/24 Mobil Teknik Servis Filomuzu Genişlettik</h3>
+          <p class="card-desc">Acil arıza ve periyodik bakım taleplerine aynı gün içinde yerinde müdahale kapasitemizi artırdık.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="quoteModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('quoteModal')">×</button>
+      <h3 style="margin-bottom:6px; color:#0f294a;">Projeniz için konuşalım.</h3>
+      <p style="font-size:0.85rem; color:#64748b; margin-bottom:16px;">Talebinizi yazın, WhatsApp üzerinden ekibimize iletin.</p>
+      <div class="form-group"><label>Ad Soyad</label><input type="text" id="qName"></div>
+      <div class="form-group"><label>Telefon</label><input type="tel" id="qPhone"></div>
+      <div class="form-group"><label>Proje / Ürün Bilgisi</label><textarea id="qNote" rows="3"></textarea></div>
+      <button class="btn-submit" style="background:#16a34a;" onclick="sendWhatsAppQuote()">WhatsApp ile Teklif İste ↗</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div><h3>OTOMATİK KAPI SİSTEMLERİ</h3><p>7/24 Teknik Servis, Keşif ve Profesyonel Montaj</p></div>
+      <div><h3>İLETİŞİM</h3><p>Telefon & WhatsApp: 05XX XXX XX XX</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 Otomatik Kapı - Tüm Hakları Saklıdır.</div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
