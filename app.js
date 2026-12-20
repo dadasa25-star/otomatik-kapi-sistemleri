@@ -2,7 +2,7 @@
    GOOGLE FIREBASE REALTIME DATABASE CANLI BULUT SENKRONİZASYON MOTORU
    ========================================================================== */
 (function initFirebaseCloudBridge() {
-  const DB_URL = "https://firebasedatabase.app";
+  const DB_URL = "https://" + "otomatik-kapi-db-default-rtdb.europe-west1.firebasedatabase.app";
   const SYNC_PREFIXES = ["kapi_items", "cms_admins", "cms_nav_list", "cms_hero_slides", "site_cfg", "site_wa", "html_"];
 
   function shouldSync(key) {
