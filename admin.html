@@ -461,19 +461,34 @@
       };
       r.readAsDataURL(inp.files[0]);
     }
-    function ekleCokluFoto(inp) {
-      if (!window.camImages) window.camImages = [];
-      Array.from(inp.files).forEach(function(file) {
-        const r = new FileReader();
-        r.onload = function(e) {
-          window.camImages.push(e.target.result);
-          camImages = window.camImages;
-          if (typeof renderCamPreviewGrid === "function") renderCamPreviewGrid();
-        };
-        r.readAsDataURL(file);
-      });
-      inp.value = "";
-    }
+    // Eski tekli seçiciyi iptal et ve çoklu fotoğraf kutusunu otomatik oluştur
+    window.addEventListener("DOMContentLoaded", function() {
+      const inp = document.getElementById("camInput");
+      if (!inp) return;
+      inp.setAttribute("multiple", "multiple");
+      inp.setAttribute("accept", "image/*");
+      inp.removeAttribute("capture");
+
+      let grid = document.getElementById("camPreviewGrid");
+      if (!grid) {
+        grid = document.createElement("div");
+        grid.id = "camPreviewGrid";
+        grid.style.cssText = "display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;";
+        inp.parentNode.appendChild(grid);
+      }
+
+      inp.onchange = function() {
+        Array.from(inp.files).forEach(function(file) {
+          const r = new FileReader();
+          r.onload = function(e) {
+            camImages.push(e.target.result);
+            renderCamPreviewGrid();
+          };
+          r.readAsDataURL(file);
+        });
+        inp.value = "";
+      };
+    });
   </script>
 <script src="app.js"></script>
 </body>
