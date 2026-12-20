@@ -461,34 +461,57 @@
       };
       r.readAsDataURL(inp.files[0]);
     }
-    // Eski tekli seçiciyi iptal et ve çoklu fotoğraf kutusunu otomatik oluştur
-    window.addEventListener("DOMContentLoaded", function() {
-      const inp = document.getElementById("camInput");
-      if (!inp) return;
-      inp.setAttribute("multiple", "multiple");
-      inp.setAttribute("accept", "image/*");
-      inp.removeAttribute("capture");
+       // BAĞIMSIZ ÇOKLU FOTOĞRAF BİRİKTİRME MOTORU (ESKİ RESMİ ASLA SİLMEZ)
+    (function setupMultiPhotoCollector() {
+      const oldInp = document.getElementById("camInput");
+      if (!oldInp) return;
 
-      let grid = document.getElementById("camPreviewGrid");
-      if (!grid) {
-        grid = document.createElement("div");
-        grid.id = "camPreviewGrid";
-        grid.style.cssText = "display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;";
-        inp.parentNode.appendChild(grid);
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "margin-top:8px; padding:10px; background:#f1f5f9; border:1px dashed #94a3b8; border-radius:8px;";
+      wrap.innerHTML =
+        '<button type="button" id="addMorePhotoBtn" class="btn" style="background:#0284c7; color:#fff; width:100%; margin-bottom:8px;">📸 Fotoğraf Seç / Üstüne Ekle (Sınırsız)</button>' +
+        '<div id="multiPhotoTray" style="display:flex; flex-wrap:wrap; gap:8px;"></div>';
+
+      oldInp.style.display = "none";
+      oldInp.parentNode.appendChild(wrap);
+
+      const hiddenPicker = document.createElement("input");
+      hiddenPicker.type = "file";
+      hiddenPicker.accept = "image/*";
+      hiddenPicker.multiple = true;
+      hiddenPicker.style.display = "none";
+      document.body.appendChild(hiddenPicker);
+
+      document.getElementById("addMorePhotoBtn").onclick = function() {
+        hiddenPicker.value = "";
+        hiddenPicker.click();
+      };
+
+      function drawTray() {
+        const tray = document.getElementById("multiPhotoTray");
+        tray.innerHTML = camImages.map(function(src, i) {
+          return '<div style="position:relative; width:74px; height:74px;">' +
+            '<img src="' + src + '" style="width:100%; height:100%; object-fit:cover; border-radius:6px; border:2px solid #0284c7;">' +
+            '<span data-del="' + i + '" style="position:absolute; top:-6px; right:-6px; background:#ef4444; color:#fff; width:20px; height:20px; border-radius:50%; font-size:12px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:bold;">×</span>' +
+          '</div>';
+        }).join("");
+        tray.querySelectorAll("[data-del]").forEach(function(btn) {
+          btn.onclick = function() {
+            camImages.splice(Number(this.getAttribute("data-del")), 1);
+            drawTray();
+          };
+        });
       }
 
-      inp.onchange = function() {
-        Array.from(inp.files).forEach(function(file) {
+      hiddenPicker.onchange = function() {
+        Array.from(hiddenPicker.files).forEach(function(f) {
           const r = new FileReader();
-          r.onload = function(e) {
-            camImages.push(e.target.result);
-            renderCamPreviewGrid();
-          };
-          r.readAsDataURL(file);
+          r.onload = function(e) { camImages.push(e.target.result); drawTray(); };
+          r.readAsDataURL(f);
         });
-        inp.value = "";
       };
-    });
+    })();
+
   </script>
 <script src="app.js"></script>
 </body>
