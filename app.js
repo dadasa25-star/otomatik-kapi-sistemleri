@@ -386,7 +386,6 @@ function sendWhatsAppQuote() {
   }
   ldScript.textContent = JSON.stringify(schemaData);
 })();
-
 /* ==========================================================================
    TÜM SAYFALARDA ALT BİLGİ (FOOTER) MARKA, TELEFON VE TELİF GÜNCELLEMESİ
    ========================================================================== */
